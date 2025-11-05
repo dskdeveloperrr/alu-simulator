@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}{{ op_name.upper() }} Calculator{% endblock %}
+{% block heading %}{{ op_name.upper() }} Calculator{% endblock %}
+
+{% block content %}
+<style>
+    .calculator-layout { display: flex; gap: 30px; }
+    .info-box { flex: 1; background: #f8f9fa; padding: 20px; border-radius: 8px; }
+    .info-box h3 { margin-top: 0; }
+    .form-box { flex: 2; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-weight: 600; margin-bottom: 5px; }
+    input[type="number"] { width: 95%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 10px 15px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+    button:hover { background: #218838; }
+    .results { margin-top: 30px; }
+    pre { background: #2d2d2d; color: #9cdcfe; padding: 20px; border-radius: 5px; font-family: 'Courier New', Courier, monospace; font-size: 15px; line-height: 1.6; white-space: pre-wrap; }
+    .error { color: #d93025; font-weight: bold; }
+</style>
+
+<div class="calculator-layout">
+    <div class="info-box">
+        <h3>How {{ op_name.upper() }} Works</h3>
+        {% if op_name == 'and' %}
+            <p>The <b>AND</b> operator (<b>&</b>) returns 1 only if *both* bits are 1.</p>
+            <pre>1 & 1 = 1
+1 & 0 = 0
+0 & 1 = 0
+0 & 0 = 0</pre>
+        {% elif op_name == 'or' %}
+            <p>The <b>OR</b> operator (<b>|</b>) returns 1 if *either* bit is 1.</p>
+            <pre>1 | 1 = 1
+1 | 0 = 1
+0 | 1 = 1
+0 | 0 = 0</pre>
+        {% elif op_name == 'xor' %}
+            <p>The <b>XOR</b> operator (<b>^</b>) returns 1 only if the bits are *different*.</p>
+            <pre>1 ^ 1 = 0
+1 ^ 0 = 1
+0 ^ 1 = 1
+0 ^ 0 = 0</pre>
+        {% elif op_name == 'not' %}
+            <p>The <b>NOT</b> operator (<b>~</b>) flips every bit. 1 becomes 0 and 0 becomes 1.</p>
+            <pre>~ 1 = 0
+~ 0 = 1</pre>
+            <p>(Note: We use an 8-bit model, so ~num1 is based on its 8-bit pattern.)</p>
+        {% endif %}
+    </div>
+
+    <div class="form-box">
+        <form action="/calculate" method="POST">
+            <input type="hidden" name="operation" value="{{ op_name }}">
+
+            <div class="form-group">
+                <label for="num1">Number 1 (0-255)</label>
+                <input type="number" id="num1" name="num1" value="{{ num1 or '' }}" required>
+            </div>
+            
+            {% if op_name != 'not' %}
+            <div class="form-group">
+                <label for="num2">Number 2 (0-255)</label>
+                <input type="number" id="num2" name="num2" value="{{ num2 or '' }}" required>
+            </div>
+            {% endif %}
+
+            <button type="submit">Calculate</button>
+        </form>
+
+        <div class="results">
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+            
+            {% if steps %}
+                <h3>Calculation Steps:</h3>
+                {% for step in steps %}
+                    <pre>{{ step }}</pre>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

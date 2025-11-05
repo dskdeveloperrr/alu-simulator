@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Choose Bitwise Operation{% endblock %}
+{% block heading %}Choose a Bitwise Operation{% endblock %}
+
+{% block content %}
+<style>
+    /* This is the side-by-side layout you liked */
+    .calculator-layout { display: flex; gap: 30px; }
+    .info-box { flex: 1; background: #f8f9fa; padding: 20px; border-radius: 8px; }
+    .info-box h3 { margin-top: 0; }
+    .main-box { flex: 2; } /* This will hold our grid */
+
+    /* This is the 2x2 grid for the buttons */
+    .op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .op-link { display: block; text-decoration: none; background: #e9ecef; color: #333; padding: 40px; border-radius: 8px; text-align: center; font-size: 24px; font-weight: 600; }
+    .op-link:hover { background: #d1d8de; }
+</style>
+
+<div class="calculator-layout">
+    <div class="info-box">
+        <h3>Welcome!</h3>
+        <p>This is a web-based simulator for an <b>ALU (Arithmetic and Logic Unit)</b>.</p>
+        <p>It demonstrates the core <b>bitwise logic operations</b> that a CPU uses for calculations.</p>
+        <p>Please select an operation to begin.</p>
+    </div>
+
+    <div class="main-box">
+        <div class="op-grid">
+            <a href="/operation/and" class="op-link">AND</a>
+            <a href="/operation/or" class="op-link">OR</a>
+            <a href="/operation/xor" class="op-link">XOR</a>
+            <a href="/operation/not" class="op-link">NOT</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
